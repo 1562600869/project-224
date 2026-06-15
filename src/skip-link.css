@@ -1,0 +1,53 @@
+/* ==========================================================================
+   .skip-link —— 跳转链接（Skip Link / Skip Navigation）组件
+   --------------------------------------------------------------------------
+   作用：为键盘与读屏用户提供一条「跳过重复区块（如导航栏）、直达主内容」
+        的快捷链接，对应 WCAG 2.1 成功准则 2.4.1 Bypass Blocks。
+   ========================================================================== */
+
+.skip-link {
+  /* —— 定位方式（Positioning）——
+     使用绝对定位，相对于最近的已定位祖先（通常让 body 作为定位上下文）。
+     默认 top 为负值，将链接推到视口上方之外：视觉上不可见，
+     但元素仍保留在 DOM 与键盘 Tab 焦点序列中，可被聚焦。 */
+  position: absolute;
+  top: -120px;
+  left: 16px;
+  z-index: 1000; /* 置于页面其它内容之上，聚焦后不被遮挡 */
+
+  /* —— 外观 —— */
+  padding: 12px 20px;
+  background-color: #11181c;
+  color: #ffffff;
+  font: 600 1rem/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  text-decoration: none;
+  border-radius: 0 0 6px 6px;
+
+  /* 进入 / 退出视口时的平滑过渡（尊重「减少动态效果」偏好，见下方） */
+  transition: top 0.18s ease-in-out;
+}
+
+/* —— 聚焦可见性（Focus Visibility）——
+   当链接通过键盘 Tab 获得焦点时，top 归零，链接滑入视口左上角并清晰可见。 */
+.skip-link:focus {
+  top: 0;
+}
+
+/* —— 聚焦可见性：保留并强化焦点轮廓 ——
+   禁止使用 outline: none 抹除焦点指示；这里提供高对比度的可见轮廓。 */
+.skip-link:focus-visible {
+  outline: 3px solid #ffbf47;
+  outline-offset: 2px;
+}
+
+/* 跳转目标在被定位时，与视口顶部保留间距，避免被吸顶元素遮挡 */
+:target {
+  scroll-margin-top: 1rem;
+}
+
+/* 尊重用户的「减少动态效果」系统偏好：关闭滑入过渡动画 */
+@media (prefers-reduced-motion: reduce) {
+  .skip-link {
+    transition: none;
+  }
+}
