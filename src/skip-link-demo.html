@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>.skip-link 无障碍组件演示</title>
+  <style>
+    /* ===== Skip Link 样式 ===== */
+    .skip-link {
+      position: absolute;
+      top: 0;
+      left: -10000px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      z-index: 9999;
+    }
+
+    .skip-link:focus {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: auto;
+      height: auto;
+      padding: 8px 16px;
+      background: #005fcc;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: bold;
+      text-decoration: underline;
+      outline: 3px solid #ffd700;
+      outline-offset: 2px;
+      overflow: visible;
+    }
+
+    /* ===== 页面基础样式 ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    header {
+      background: #1a1a2e;
+      color: #fff;
+      padding: 16px 24px;
+    }
+
+    header h1 {
+      font-size: 1.25rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    nav a {
+      color: #a0c4ff;
+      text-decoration: none;
+    }
+
+    nav a:hover,
+    nav a:focus {
+      text-decoration: underline;
+    }
+
+    main {
+      max-width: 720px;
+      margin: 32px auto;
+      padding: 0 24px;
+    }
+
+    main h2 {
+      margin-bottom: 16px;
+      color: #005fcc;
+    }
+
+    main p {
+      margin-bottom: 12px;
+    }
+
+    .note {
+      margin-top: 24px;
+      padding: 16px;
+      background: #fff8e1;
+      border-left: 4px solid #ffc107;
+      border-radius: 4px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      background: #f5f5f5;
+      color: #666;
+      margin-top: 48px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Skip Link：默认隐藏，Tab 聚焦时可见 -->
+  <a class="skip-link" href="#main-content">跳转到主要内容</a>
+
+  <header>
+    <h1>示例网站</h1>
+    <nav aria-label="主导航">
+      <ul>
+        <li><a href="#">首页</a></li>
+        <li><a href="#">产品</a></li>
+        <li><a href="#">关于我们</a></li>
+        <li><a href="#">联系方式</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <h2>主要内容区域</h2>
+    <p>
+      这是页面的主要内容。键盘用户可以通过按 Tab 键聚焦到页面顶部的"跳转到主要内容"链接，
+      按 Enter 后焦点将直接移动到此区域，跳过上方的导航栏。
+    </p>
+    <p>
+      此演示展示了 <code>.skip-link</code> 组件的三个核心无障碍特性：
+    </p>
+    <ul style="margin: 12px 0 12px 24px;">
+      <li><strong>定位方式</strong>：默认离屏隐藏，不干扰视觉布局</li>
+      <li><strong>聚焦可见性</strong>：Tab 聚焦时滑入视口，高对比度显示</li>
+      <li><strong>href 目标指向</strong>：锚点指向 <code>#main-content</code>，目标设置 <code>tabindex="-1"</code></li>
+    </ul>
+
+    <div class="note">
+      <strong>注意：</strong>跳转后焦点停留在 <code>&lt;main&gt;</code> 元素上。
+      当前实现不包含焦点返回机制——用户无法自动回到跳转前的位置。
+      如需返回导航，需手动 Shift+Tab 回退。
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 无障碍组件演示</p>
+  </footer>
+
+</body>
+</html>
